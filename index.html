@@ -144,7 +144,7 @@ section { padding-block: clamp(2.5rem, 7vw, 5rem); }
 .sec-head p { color: var(--muted); }
 
 /* Tile menu */
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .tile {
   position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem;
   min-height: 190px; padding: 1.2rem; border-radius: 26px; text-decoration: none; overflow: hidden;
@@ -200,6 +200,29 @@ section { padding-block: clamp(2.5rem, 7vw, 5rem); }
 .card .more { font-weight: 600; font-size: .92rem; color: var(--blue); }
 .card[hidden] { display: none; }
 
+/* Create */
+.make { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.make-card { display: flex; flex-direction: column; gap: .8rem; padding: 1.4rem; border-radius: 26px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.make-card h3 { font-size: 1.4rem; font-weight: 800; }
+.make-card p { color: var(--muted); font-size: .98rem; }
+.glyph { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; }
+.g1 { background: var(--blue); color: var(--blue-fg); }
+.g2 { background: var(--rust); color: var(--rust-fg); }
+.g3 { background: var(--deep); color: var(--deep-fg); }
+.g4 { background: var(--sand); color: var(--sand-fg); }
+
+/* Awards */
+.awards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: stretch; }
+.award-feature { display: flex; align-items: center; gap: 1.5rem; padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 30px; background: var(--blue); color: var(--blue-fg); min-width: 0; }
+.rank { font-family: var(--font-display); font-weight: 800; font-size: clamp(4rem, 9vw, 6.5rem); line-height: .85; letter-spacing: -.04em; flex: none; }
+.award-feature h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: .6rem; }
+.award-feature .meta { margin-top: .8rem; font-size: .88rem; opacity: .85; }
+.award-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.award-list li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 1.1rem 1.3rem; border-radius: 22px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.award-list time { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--rust); padding-top: .25rem; }
+.award-list h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: .25rem; }
+.award-list p { color: var(--muted); font-size: .95rem; }
+
 /* Gallery */
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 .shot { padding: 0; border: 3px solid var(--ink); border-radius: 26px; overflow: hidden; aspect-ratio: 2 / 3; background: var(--sand); cursor: zoom-in; min-width: 0; position: relative; }
@@ -243,7 +266,8 @@ dialog::backdrop { background: rgba(20, 12, 8, .65); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 960px) {
-  .hero, .about, .panel, .contact { grid-template-columns: 1fr; }
+  .hero, .about, .panel, .contact, .awards { grid-template-columns: 1fr; }
+  .make { grid-template-columns: repeat(2, 1fr); }
   .tiles { grid-template-columns: repeat(2, 1fr); }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .nav-links { display: none; }
@@ -257,7 +281,9 @@ dialog::backdrop { background: rgba(20, 12, 8, .65); }
 }
 @media (max-width: 620px) {
   body { font-size: 16px; }
-  .tiles, .cards, .gallery, .skill-list { grid-template-columns: 1fr; }
+  .tiles, .cards, .gallery, .skill-list, .make { grid-template-columns: 1fr; }
+  .award-feature { flex-direction: column; align-items: flex-start; }
+  .award-list li { grid-template-columns: 1fr; gap: .2rem; }
   .tile { min-height: 150px; gap: 1.5rem; }
   .facts { grid-template-columns: 1fr; }
   .shot:nth-child(2) { transform: none; }
@@ -283,7 +309,7 @@ dialog::backdrop { background: rgba(20, 12, 8, .65); }
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#work">Work</a></li>
-        <li><a href="#look">Look book</a></li>
+        <li><a href="#awards">Awards</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -301,7 +327,7 @@ dialog::backdrop { background: rgba(20, 12, 8, .65); }
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#look">Look book</a></li>
+      <li><a href="#awards">Awards</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -313,7 +339,7 @@ dialog::backdrop { background: rgba(20, 12, 8, .65); }
       <div class="hero-copy">
         <p class="status"><i aria-hidden="true"></i>Open for marketing internships</p>
         <h1 id="hero-title"><span class="l1">Marketing student.</span><span class="l2">Entrepreneur.</span><span class="l3">Sales minded.</span></h1>
-        <p class="lede">I'm Marcial, founder of Quick QC, a catering and food cart business. I learn marketing in class and test it on real customers, from social media content to sales and service.</p>
+        <p class="lede">I'm Marcial, a Marketing student interested in how brands attract customers, build relationships, and turn attention into sales. I enjoy exploring marketing strategies, creating content, and applying what I learn in real-world business settings.</p>
         <div class="cta-row">
           <a class="btn primary" href="#work">See my work</a>
           <a class="btn" href="#contact">Reach out</a>
@@ -345,11 +371,19 @@ dialog::backdrop { background: rgba(20, 12, 8, .65); }
           <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 2l7 18 19-6-9 17 15 12-19 2 1 19-14-13-14 13 1-19-19-2 15-12-9-17 19 6z"/></svg>
           <span><b>Skills</b><small>What I bring</small></span>
         </a>
+        <a class="tile t4" href="#create">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><rect x="6" y="8" width="52" height="38" rx="8"/><rect x="18" y="50" width="28" height="6" rx="3"/></g><path d="M20 36l8-10 7 7 9-12" fill="none" stroke="var(--sand)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><b>Create</b><small>What I can build for you</small></span>
+        </a>
         <a class="tile t3" href="#work">
           <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><rect x="4" y="4" width="25" height="25" rx="7"/><rect x="35" y="4" width="25" height="25" rx="12.5"/><rect x="4" y="35" width="25" height="25" rx="12.5"/><rect x="35" y="35" width="25" height="25" rx="7"/></g></svg>
           <span><b>Work</b><small>Projects and results</small></span>
         </a>
-        <a class="tile t4" href="#contact">
+        <a class="tile t1" href="#awards">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M18 6h28v18a14 14 0 0 1-28 0z"/><path d="M18 12H8c0 12 4 18 12 19M46 12h10c0 12-4 18-12 19" fill="none" stroke="currentColor" stroke-width="4"/><rect x="28" y="38" width="8" height="12" fill="currentColor"/><rect x="18" y="50" width="28" height="8" rx="3" fill="currentColor"/></svg>
+          <span><b>Awards</b><small>Recognition so far</small></span>
+        </a>
+        <a class="tile t2" href="#contact">
           <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M6 14h52a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4zm3 6 23 17 23-17z"/></svg>
           <span><b>Contact</b><small>Let's talk</small></span>
         </a>
@@ -402,6 +436,36 @@ dialog::backdrop { background: rgba(20, 12, 8, .65); }
       </div>
     </section>
 
+    <section id="create" aria-labelledby="create-title">
+      <div class="sec-head">
+        <p class="eyebrow">What I can create</p>
+        <h2 id="create-title">Made for your brand</h2>
+        <p>Things I can build for a marketing team, from the first draft to something you can publish.</p>
+      </div>
+      <div class="make">
+        <article class="make-card">
+          <span class="glyph g1" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+          <h3>Websites</h3>
+          <p>One-page sites, portfolios and landing pages like the one you're reading, ready to share with a link.</p>
+        </article>
+        <article class="make-card">
+          <span class="glyph g2" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <h3>Content calendars</h3>
+          <p>A month of posts planned ahead, with topics, post ideas and dates, so a brand never runs out of things to say.</p>
+        </article>
+        <article class="make-card">
+          <span class="glyph g3" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span>
+          <h3>Social media content</h3>
+          <p>Post graphics and photo edits made in Canva and Adobe Photoshop, with captions and ideas to go with them.</p>
+        </article>
+        <article class="make-card">
+          <span class="glyph g4" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+          <h3>Customer reply bots</h3>
+          <p>Messenger bots that answer common customer questions quickly, like the one I set up for Quick QC.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="work" aria-labelledby="work-title">
       <div class="sec-head">
         <p class="eyebrow">Projects</p>
@@ -421,7 +485,30 @@ dialog::backdrop { background: rgba(20, 12, 8, .65); }
         <button class="card" type="button" data-cat="digital" data-id="bot"><span class="cat">Digital</span><h3>Messenger Inquiry Bot</h3><p>An AI-assisted Facebook Messenger bot that answers customer questions for Quick QC.</p><div class="tags"><span>Automation</span><span>Customer service</span></div><span class="more">See details</span></button>
         <button class="card" type="button" data-cat="digital" data-id="sys"><span class="cat">Digital</span><h3>Quick QC Management System</h3><p>A web app I built to manage day-to-day operations of the business in one place.</p><div class="tags"><span>Process automation</span><span>Web app</span></div><span class="more">See details</span></button>
         <button class="card" type="button" data-cat="content" data-id="social"><span class="cat">Content</span><h3>Social Media and Content</h3><p>Handling accounts, scheduling posts and coming up with content ideas for the brand.</p><div class="tags"><span>Canva</span><span>Photoshop</span><span>Ideas</span></div><span class="more">See details</span></button>
-        <button class="card" type="button" data-cat="academic" data-id="cap"><span class="cat">Academic</span><h3>JuanPay Industry Capstone</h3><p>A group research paper where I wrote the PESTLE analysis for JuanPay and 88 Ventures Corp.</p><div class="tags"><span>Research</span><span>PESTLE</span><span>Teamwork</span></div><span class="more">See details</span></button>
+        <button class="card" type="button" data-cat="business" data-id="ban"><span class="cat">Business</span><h3>Banchetto Pop-up Store</h3><p>Quick QC joined a hospital anniversary pop-up market as a partner merchant.</p><div class="tags"><span>Events</span><span>Sales</span></div><span class="more">See details</span></button>
+      </div>
+    </section>
+
+    <section id="awards" aria-labelledby="awards-title">
+      <div class="sec-head">
+        <p class="eyebrow">Recognition</p>
+        <h2 id="awards-title">Awards and certificates</h2>
+        <p>Recognition from people outside the classroom.</p>
+      </div>
+      <div class="awards">
+        <article class="award-feature">
+          <p class="rank" aria-label="First place">1st</p>
+          <div>
+            <h3>Student Innovation Award</h3>
+            <p>Ranked 1 in the Student Innovation Award category at the LABF 11 TAMBIZ Awards. Certificate of Recognition.</p>
+            <p class="meta">Far Eastern University, Institute of Accounts, Business and Finance <time datetime="2026-04-21">April 21, 2026</time></p>
+          </div>
+        </article>
+        <ul class="award-list">
+          <li><time datetime="2026-10-20">Oct 20, 2026</time><div><h3>FEU Internship Expo 2026</h3><p>Certificate of Participation for joining the on-site career fair at Far Eastern University, Manila.</p></div></li>
+          <li><time datetime="2026-05-25">May 25, 2026</time><div><h3>Banchetto partner merchant</h3><p>Certificate of Appreciation presented to Quick QC by Diliman Doctors Hospital for taking part in its anniversary pop-up market.</p></div></li>
+          <li><time datetime="2026">2026</time><div><h3>Portfolio Building Workshop</h3><p>Certificate of Completion for the "Your Voice Matters!" virtual workshop by River Valley Irregulars.</p></div></li>
+        </ul>
       </div>
     </section>
 
@@ -530,7 +617,7 @@ dialog::backdrop { background: rgba(20, 12, 8, .65); }
   /* Skills tabs */
   var skills = {
     mkt: { title: 'Marketing and content', text: 'I plan and make the content that gets a brand noticed, then keep the accounts active.', items: ['Social media management', 'Content idea generation', 'Canva design', 'Adobe Photoshop editing', 'Posting and scheduling', 'Brand consistency'] },
-    sales: { title: 'Sales and service', text: 'Every sale starts with a conversation. I learned to handle those directly with Quick QC customers.', items: ['Sales', 'Customer service', 'Customer relationships', 'Communication skills', 'Handling inquiries', 'Basic accounting'] },
+    sales: { title: 'Sales and service', text: 'Every sale starts with a conversation. I learned to handle those directly with Quick QC customers.', items: ['Sales', 'Customer service', 'Customer relationships', 'Communication skills', 'Grocery budgeting and purchasing', 'Basic accounting'] },
     tech: { title: 'Tools and tech', text: 'I can build and automate small systems, so repeated tasks stop eating a team’s time.', items: ['Website development', 'Business process automation', 'Microsoft Word', 'Microsoft Excel', 'Microsoft PowerPoint', 'Canva and Photoshop'] },
     work: { title: 'How I work', text: 'The habits I bring to a team, whether I’m a student, an intern or a founder.', items: ['Leadership skills', 'Teamwork', 'Time management', 'Adaptability', 'Organized and detail-oriented', 'Willingness to learn'] }
   };
@@ -573,7 +660,7 @@ dialog::backdrop { background: rgba(20, 12, 8, .65); }
     bot: { cat: 'Digital', title: 'Messenger Inquiry Bot', text: 'A Facebook Messenger bot, powered by Claude, that replies to Quick QC customer inquiries.', list: ['Mapped the questions customers ask most often', 'Set up automated replies so inquiries get answered faster', 'Prepared it for Meta App Review'] },
     sys: { cat: 'Digital', title: 'Quick QC Management System', text: 'A full-stack web app that keeps the business’s operations in one place.', list: ['Replaced scattered notes with one organized system', 'Applied business process automation to repeated tasks', 'Built and maintained it myself'] },
     social: { cat: 'Content', title: 'Social Media and Content', text: 'Day-to-day handling of social media accounts, from idea to post.', list: ['Generate content ideas around the brand and its menu', 'Design posts and graphics in Canva', 'Edit photos in Adobe Photoshop', 'Post consistently and respond to messages'] },
-    cap: { cat: 'Academic', title: 'JuanPay Industry Capstone', text: 'Group 5’s industry capstone paper (MGT1119) on JuanPay, a product of 88 Ventures Corp.', list: ['Wrote the PESTLE analysis section in Chapter II', 'Researched political, economic, social, technological, legal and environmental factors', 'Worked with a group to deliver one combined paper'] }
+    ban: { cat: 'Business', title: 'Banchetto Pop-up Store', text: 'Quick QC took part as one of the partner merchants at "Banchetto", the pop-up market held for Diliman Doctors Hospital\u2019s anniversary on May 25, 2026.', list: ['Set up a pop-up store for the hospital\u2019s employees, patients and guests', 'Represented the Quick QC brand at a live event', 'Received a Certificate of Appreciation from the hospital'] }
   };
   var dlg = $('#projDlg'), lastFocus = null;
   function openDlg(d, trigger) { lastFocus = trigger; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
